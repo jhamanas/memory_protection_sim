@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 6: Stack Overflow (Guard Page Breach)
-# Viva Focus: Stack Guard Pages & Immediate Out-of-Bounds Detection
 # ============================================================
 scenario run 6
 log 3

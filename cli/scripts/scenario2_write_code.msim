@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 2: Write to Code Segment (Self-Modifying Code / Text Overwrite)
-# Viva Focus: Code Integrity & Read-Only Text Pages (W^X / DEP)
 # ============================================================
 reset
 create worker 4

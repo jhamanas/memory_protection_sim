@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 7: Shared Page Misuse (Violating Read-Only Sharing)
-# Viva Focus: Independent Per-Process Permissions on Shared Frames
 # ============================================================
 scenario run 7
 log 5

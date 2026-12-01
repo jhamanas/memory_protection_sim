@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 1: Buffer Overflow into Another Process
-# Viva Focus: Virtual Address Space Isolation & Bounds Checking
 # ============================================================
 reset
 create WebBrowser 4

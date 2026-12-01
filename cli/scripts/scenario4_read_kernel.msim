@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 4: User Reads Kernel Memory (Supervisor Bit Violation)
-# Viva Focus: CPU Privilege Rings (Ring 3 vs Ring 0) & U/S Bit
 # ============================================================
 scenario run 4
 log 3
