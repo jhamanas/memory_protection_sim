@@ -5,7 +5,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <io.h>
+#include <windows.h>
+#else
 #include <unistd.h>
+#endif
 
 static volatile sig_atomic_t g_sigint_received = 0;
 
@@ -131,10 +136,14 @@ static int run_script_mode(SimSession *sess, const char *script_file) {
 }
 
 static int run_repl(SimSession *sess) {
+#ifdef _WIN32
+    signal(SIGINT, handle_sigint);
+#else
     struct sigaction sa;
     memset(&sa, 0, sizeof(sa));
     sa.sa_handler = handle_sigint;
     sigaction(SIGINT, &sa, NULL);
+#endif
 
     if (!sess->config.quiet && !sess->config.json) {
         printf("Memory Protection Simulator Interactive CLI (Type \"help\" for commands, \"exit\" to quit)\n");
@@ -220,7 +229,20 @@ int main(int argc, char **argv) {
         return 0;
     }
 
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut != INVALID_HANDLE_VALUE) {
+        DWORD mode = 0;
+        if (GetConsoleMode(hOut, &mode)) {
+            SetConsoleMode(hOut, mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING);
+        }
+    }
+    bool is_piped = !_isatty(_fileno(stdout));
+#else
     bool is_piped = !isatty(STDOUT_FILENO);
+#endif
     bool enable_color = !no_color && !json && !is_piped && (getenv("NO_COLOR") == NULL);
 
     cfg.color = enable_color;

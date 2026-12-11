@@ -321,8 +321,13 @@ static void test_dispatch_scenarios_and_exports(void) {
     assert(strstr(out.text, "PROTECTION_VIOLATION") != NULL);
     cmd_outcome_free(&out);
 
+#ifdef _WIN32
+    const char *csv_path = "memsim_test_log.csv";
+    const char *json_path = "memsim_test_stats.json";
+#else
     const char *csv_path = "/tmp/memsim_test_log.csv";
     const char *json_path = "/tmp/memsim_test_stats.json";
+#endif
 
     char cmd_csv[128], cmd_json[128];
     snprintf(cmd_csv, sizeof(cmd_csv), "export log %s", csv_path);

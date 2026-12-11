@@ -38,6 +38,24 @@ make test
 | `make test_cli` | Builds the CLI unit/integration test binary (`./test_cli`) |
 | `make clean` | Removes `build/`, `memsim`, `test_core`, and `test_cli` |
 
+### Windows Native Build (`build.bat` / PowerShell + `gcc`)
+If you are on Windows with MinGW/MSYS2 `gcc` (no WSL or `make` required):
+```powershell
+# Build memsim.exe and run all 35 tests (test_core.exe + test_cli.exe)
+.\build.bat test
+
+# Or build only memsim.exe
+.\build.bat
+
+# Run the interactive CLI, inline commands, or batch scripts
+.\memsim.exe
+.\memsim.exe --no-color --quiet -c "config; create editor 4; pt 1"
+.\memsim.exe --script cli/scripts/full_demo.msim
+
+# Clean Windows .exe binaries
+.\build.bat clean
+```
+
 ---
 
 ## Run in Alpine Linux Container (Docker)

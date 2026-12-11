@@ -1,7 +1,11 @@
 build/
 memsim
+memsim.exe
 test_core
+test_core.exe
 test_cli
+test_cli.exe
+*.exe
 *.o
 .DS_Store
 Thumbs.db
