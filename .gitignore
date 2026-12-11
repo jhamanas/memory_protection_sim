@@ -1,4 +1,8 @@
-node_modules/
+build/
+memsim
+test_core
+test_cli
+*.o
 .DS_Store
 Thumbs.db
 *.log

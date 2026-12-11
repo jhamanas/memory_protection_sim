@@ -1,0 +1,9 @@
+.git/
+build/
+memsim
+test_core
+test_cli
+*.o
+.DS_Store
+MEMORY.md
+README.md

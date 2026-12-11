@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 5: Null Pointer Dereference
-# Viva Focus: Unmapped Virtual Page 0 (valid=0) & NULL Trapping
 # ============================================================
 reset
 create null_tester 4

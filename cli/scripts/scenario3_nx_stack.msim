@@ -1,6 +1,5 @@
 # ============================================================
 # Scenario 3: Execute from Stack/Data (NX Bit / DEP)
-# Viva Focus: No-Execute (NX / XD) Bit & Data Execution Prevention
 # ============================================================
 reset
 create exploit_demo 4
